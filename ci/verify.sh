@@ -5,7 +5,9 @@
 #   bash ci/verify.sh x86_64
 #   bash ci/verify.sh aarch64
 #
-# The container part only runs when the machine architecture matches the platform.
+# Needs Linux with Docker and sudo. The container part runs when the machine architecture
+# matches the platform; EMULATE=1 runs the other architecture through QEMU (binfmt).
+# CLEAN_DATA=1 first deletes /Volume1/DockerAppData/<app id> (test machines only).
 set -euo pipefail
 
 PLATFORM="${1:?usage: verify.sh <x86_64|aarch64>}"
@@ -32,7 +34,7 @@ echo "static checks passed"
 echo "::endgroup::"
 
 echo "::group::Build archive"
-tar --sort=name --owner=0 --group=0 --numeric-owner --mtime='2026-01-01 00:00:00Z' \
+tar --sort=name --owner=0 --group=0 --numeric-owner --mode=0644 --mtime='2026-01-01 00:00:00Z' \
   -C "$SRC" -cf - config.ini "${APP_ID}.lang" "${APP_ID}.svg" docker-compose.yml | gzip -n -9 > "$PKG"
 (cd "$OUT" && sha256sum "$(basename "$PKG")" > "$(basename "$PKG").sha256")
 tar -tzvf "$PKG"
@@ -41,8 +43,16 @@ echo "::endgroup::"
 
 HOST_ARCH="$(uname -m)"
 if [ "$HOST_ARCH" != "$PLATFORM" ]; then
-  echo "host architecture is $HOST_ARCH: archive built, container test skipped for $PLATFORM"
-  exit 0
+  if [ "${EMULATE:-0}" != 1 ]; then
+    echo "host architecture is $HOST_ARCH: archive built, container test skipped for $PLATFORM (EMULATE=1 runs it under emulation)"
+    exit 0
+  fi
+  case "$PLATFORM" in
+    aarch64) export DOCKER_DEFAULT_PLATFORM=linux/arm64 ;;
+    x86_64) export DOCKER_DEFAULT_PLATFORM=linux/amd64 ;;
+  esac
+  HEALTH_TIMEOUT=$(( HEALTH_TIMEOUT * 3 ))
+  echo "running the $PLATFORM package under emulation on $HOST_ARCH"
 fi
 
 WORK="$(mktemp -d)"
@@ -57,7 +67,7 @@ if curl -fsSL --retry 3 -o "$WORK/selftest" "https://github.com/terramaster-tos/
   chmod +x "$WORK/selftest"
   "$WORK/selftest" -v || true
   set +e
-  "$WORK/selftest" -l en-us -c "$PKG"
+  "$WORK/selftest" -c "$PKG"
   rc=$?
   set -e
   echo "self-test exit code: $rc"
@@ -95,6 +105,10 @@ dump() {
 echo "::group::Prepare data folders the way the platform does"
 compose config -q
 mapfile -t DIRS < <(grep -oE '^ +- /Volume1/DockerAppData/[^:]+' "$WORK/docker-compose.yml" | sed -E 's/^ +- //')
+if [ "${CLEAN_DATA:-0}" = 1 ] && [ -n "$APP_ID" ]; then
+  compose down > /dev/null 2>&1 || true
+  sudo rm -rf "/Volume1/DockerAppData/${APP_ID}"
+fi
 for d in "${DIRS[@]}"; do sudo mkdir -p "$d"; done
 if [ "${#DIRS[@]}" -gt 0 ]; then
   sudo chown -R "${APP_USER%%:*}:0" "/Volume1/DockerAppData/${APP_ID}"
@@ -124,15 +138,30 @@ if [ -n "${WEB_PORT}" ]; then
   echo "GET http://127.0.0.1:${WEB_PORT}${WEB_PATH} -> ${code}"
   case "$code" in 2*|3*) ;; *) echo "web UI did not answer"; exit 1 ;; esac
 fi
-if [ "${#DIRS[@]}" -gt 0 ]; then sudo ls -lanR "/Volume1/DockerAppData/${APP_ID}" | head -80; fi
+if [ "${#DIRS[@]}" -gt 0 ]; then sudo ls -lanR "/Volume1/DockerAppData/${APP_ID}" | sed -n '1,80p'; fi
 echo "::endgroup::"
 
-echo "::group::Stop, start again, uninstall"
+echo "::group::Stop and start again"
 t0=$(date +%s)
 compose stop
 echo "stop took $(( $(date +%s) - t0 ))s"
 compose start
 if ! wait_healthy; then dump; echo "::endgroup::"; echo "container did not become healthy after restart"; exit 1; fi
+echo "::endgroup::"
+
+echo "::group::Uninstall, then reinstall on top of the kept data"
+compose down
+compose create
+compose start
+if ! wait_healthy; then dump; echo "::endgroup::"; echo "container did not become healthy after reinstalling over existing data"; exit 1; fi
+if [ -n "${WEB_PORT}" ]; then
+  code="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 "http://127.0.0.1:${WEB_PORT}${WEB_PATH}" || true)"
+  echo "GET http://127.0.0.1:${WEB_PORT}${WEB_PATH} -> ${code}"
+  case "$code" in 2*|3*) ;; *) echo "web UI did not answer after reinstall"; exit 1 ;; esac
+fi
+echo "----- log lines worth a look (permission or crash messages) -----"
+docker logs "$APP_ID" 2>&1 | grep -i -E 'permission denied|EACCES|EPERM|read-only file system|panic:|traceback|segfault' | head -20 || true
+echo "----- end of log scan -----"
 compose down
 echo "::endgroup::"
 
