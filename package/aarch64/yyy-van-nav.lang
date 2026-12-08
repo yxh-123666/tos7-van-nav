@@ -1,0 +1,181 @@
+[zh-cn]
+name = "Van Nav 导航站"
+auth = "yyy"
+descript = "Van Nav 是一个轻量的导航站，自带后台管理。把 NAS 上的各种服务和常用网站收集到一个页面，按分类整理，支持即时搜索和快捷键，所有数据保存在一个很小的 SQLite 文件里。"
+release_note = "1. 首次发布。"
+important = "后台地址为 /admin，默认账号 admin，密码 admin，首次登录后请立即修改密码。"
+
+[zh-hk]
+name = "Van Nav 導航站"
+auth = "yyy"
+descript = "Van Nav 是一個輕量的導航站，自帶後台管理。把 NAS 上的各種服務和常用網站收集到一個頁面，按分類整理，支援即時搜尋和快速鍵，所有資料儲存在一個很小的 SQLite 檔案裡。"
+release_note = "1. 首次發佈。"
+important = "後台位址為 /admin，預設帳號 admin，密碼 admin，首次登入後請立即修改密碼。"
+
+[en-us]
+name = "Van Nav"
+auth = "yyy"
+descript = "Van Nav is a lightweight navigation start page with a built-in admin panel. Collect the links to your NAS services and favourite sites, group them into categories and find them with instant search. Everything is stored in one small SQLite file."
+release_note = "1. Initial release."
+important = "The admin panel is at /admin. Default login: admin / admin. Change the password right after the first login."
+
+[ko-kr]
+name = "Van Nav"
+auth = "yyy"
+descript = "Van Nav is a lightweight navigation start page with a built-in admin panel. Collect the links to your NAS services and favourite sites, group them into categories and find them with instant search. Everything is stored in one small SQLite file."
+release_note = "1. Initial release."
+important = "The admin panel is at /admin. Default login: admin / admin. Change the password right after the first login."
+
+[ja-jp]
+name = "Van Nav"
+auth = "yyy"
+descript = "Van Nav is a lightweight navigation start page with a built-in admin panel. Collect the links to your NAS services and favourite sites, group them into categories and find them with instant search. Everything is stored in one small SQLite file."
+release_note = "1. Initial release."
+important = "The admin panel is at /admin. Default login: admin / admin. Change the password right after the first login."
+
+[de-de]
+name = "Van Nav"
+auth = "yyy"
+descript = "Van Nav is a lightweight navigation start page with a built-in admin panel. Collect the links to your NAS services and favourite sites, group them into categories and find them with instant search. Everything is stored in one small SQLite file."
+release_note = "1. Initial release."
+important = "The admin panel is at /admin. Default login: admin / admin. Change the password right after the first login."
+
+[fr-fr]
+name = "Van Nav"
+auth = "yyy"
+descript = "Van Nav is a lightweight navigation start page with a built-in admin panel. Collect the links to your NAS services and favourite sites, group them into categories and find them with instant search. Everything is stored in one small SQLite file."
+release_note = "1. Initial release."
+important = "The admin panel is at /admin. Default login: admin / admin. Change the password right after the first login."
+
+[it-it]
+name = "Van Nav"
+auth = "yyy"
+descript = "Van Nav is a lightweight navigation start page with a built-in admin panel. Collect the links to your NAS services and favourite sites, group them into categories and find them with instant search. Everything is stored in one small SQLite file."
+release_note = "1. Initial release."
+important = "The admin panel is at /admin. Default login: admin / admin. Change the password right after the first login."
+
+[es-es]
+name = "Van Nav"
+auth = "yyy"
+descript = "Van Nav is a lightweight navigation start page with a built-in admin panel. Collect the links to your NAS services and favourite sites, group them into categories and find them with instant search. Everything is stored in one small SQLite file."
+release_note = "1. Initial release."
+important = "The admin panel is at /admin. Default login: admin / admin. Change the password right after the first login."
+
+[hu-hu]
+name = "Van Nav"
+auth = "yyy"
+descript = "Van Nav is a lightweight navigation start page with a built-in admin panel. Collect the links to your NAS services and favourite sites, group them into categories and find them with instant search. Everything is stored in one small SQLite file."
+release_note = "1. Initial release."
+important = "The admin panel is at /admin. Default login: admin / admin. Change the password right after the first login."
+
+[pl-pl]
+name = "Van Nav"
+auth = "yyy"
+descript = "Van Nav is a lightweight navigation start page with a built-in admin panel. Collect the links to your NAS services and favourite sites, group them into categories and find them with instant search. Everything is stored in one small SQLite file."
+release_note = "1. Initial release."
+important = "The admin panel is at /admin. Default login: admin / admin. Change the password right after the first login."
+
+[tr-tr]
+name = "Van Nav"
+auth = "yyy"
+descript = "Van Nav is a lightweight navigation start page with a built-in admin panel. Collect the links to your NAS services and favourite sites, group them into categories and find them with instant search. Everything is stored in one small SQLite file."
+release_note = "1. Initial release."
+important = "The admin panel is at /admin. Default login: admin / admin. Change the password right after the first login."
+
+[ru-ru]
+name = "Van Nav"
+auth = "yyy"
+descript = "Van Nav is a lightweight navigation start page with a built-in admin panel. Collect the links to your NAS services and favourite sites, group them into categories and find them with instant search. Everything is stored in one small SQLite file."
+release_note = "1. Initial release."
+important = "The admin panel is at /admin. Default login: admin / admin. Change the password right after the first login."
+
+[pt-pt]
+name = "Van Nav"
+auth = "yyy"
+descript = "Van Nav is a lightweight navigation start page with a built-in admin panel. Collect the links to your NAS services and favourite sites, group them into categories and find them with instant search. Everything is stored in one small SQLite file."
+release_note = "1. Initial release."
+important = "The admin panel is at /admin. Default login: admin / admin. Change the password right after the first login."
+
+[cs-cz]
+name = "Van Nav"
+auth = "yyy"
+descript = "Van Nav is a lightweight navigation start page with a built-in admin panel. Collect the links to your NAS services and favourite sites, group them into categories and find them with instant search. Everything is stored in one small SQLite file."
+release_note = "1. Initial release."
+important = "The admin panel is at /admin. Default login: admin / admin. Change the password right after the first login."
+
+[da-dk]
+name = "Van Nav"
+auth = "yyy"
+descript = "Van Nav is a lightweight navigation start page with a built-in admin panel. Collect the links to your NAS services and favourite sites, group them into categories and find them with instant search. Everything is stored in one small SQLite file."
+release_note = "1. Initial release."
+important = "The admin panel is at /admin. Default login: admin / admin. Change the password right after the first login."
+
+[nl-nl]
+name = "Van Nav"
+auth = "yyy"
+descript = "Van Nav is a lightweight navigation start page with a built-in admin panel. Collect the links to your NAS services and favourite sites, group them into categories and find them with instant search. Everything is stored in one small SQLite file."
+release_note = "1. Initial release."
+important = "The admin panel is at /admin. Default login: admin / admin. Change the password right after the first login."
+
+[nb-no]
+name = "Van Nav"
+auth = "yyy"
+descript = "Van Nav is a lightweight navigation start page with a built-in admin panel. Collect the links to your NAS services and favourite sites, group them into categories and find them with instant search. Everything is stored in one small SQLite file."
+release_note = "1. Initial release."
+important = "The admin panel is at /admin. Default login: admin / admin. Change the password right after the first login."
+
+[sv-se]
+name = "Van Nav"
+auth = "yyy"
+descript = "Van Nav is a lightweight navigation start page with a built-in admin panel. Collect the links to your NAS services and favourite sites, group them into categories and find them with instant search. Everything is stored in one small SQLite file."
+release_note = "1. Initial release."
+important = "The admin panel is at /admin. Default login: admin / admin. Change the password right after the first login."
+
+[el-gr]
+name = "Van Nav"
+auth = "yyy"
+descript = "Van Nav is a lightweight navigation start page with a built-in admin panel. Collect the links to your NAS services and favourite sites, group them into categories and find them with instant search. Everything is stored in one small SQLite file."
+release_note = "1. Initial release."
+important = "The admin panel is at /admin. Default login: admin / admin. Change the password right after the first login."
+
+[ro-ro]
+name = "Van Nav"
+auth = "yyy"
+descript = "Van Nav is a lightweight navigation start page with a built-in admin panel. Collect the links to your NAS services and favourite sites, group them into categories and find them with instant search. Everything is stored in one small SQLite file."
+release_note = "1. Initial release."
+important = "The admin panel is at /admin. Default login: admin / admin. Change the password right after the first login."
+
+[th-th]
+name = "Van Nav"
+auth = "yyy"
+descript = "Van Nav is a lightweight navigation start page with a built-in admin panel. Collect the links to your NAS services and favourite sites, group them into categories and find them with instant search. Everything is stored in one small SQLite file."
+release_note = "1. Initial release."
+important = "The admin panel is at /admin. Default login: admin / admin. Change the password right after the first login."
+
+[vi-vn]
+name = "Van Nav"
+auth = "yyy"
+descript = "Van Nav is a lightweight navigation start page with a built-in admin panel. Collect the links to your NAS services and favourite sites, group them into categories and find them with instant search. Everything is stored in one small SQLite file."
+release_note = "1. Initial release."
+important = "The admin panel is at /admin. Default login: admin / admin. Change the password right after the first login."
+
+[id-id]
+name = "Van Nav"
+auth = "yyy"
+descript = "Van Nav is a lightweight navigation start page with a built-in admin panel. Collect the links to your NAS services and favourite sites, group them into categories and find them with instant search. Everything is stored in one small SQLite file."
+release_note = "1. Initial release."
+important = "The admin panel is at /admin. Default login: admin / admin. Change the password right after the first login."
+
+[ar-sa]
+name = "Van Nav"
+auth = "yyy"
+descript = "Van Nav is a lightweight navigation start page with a built-in admin panel. Collect the links to your NAS services and favourite sites, group them into categories and find them with instant search. Everything is stored in one small SQLite file."
+release_note = "1. Initial release."
+important = "The admin panel is at /admin. Default login: admin / admin. Change the password right after the first login."
+
+[he-il]
+name = "Van Nav"
+auth = "yyy"
+descript = "Van Nav is a lightweight navigation start page with a built-in admin panel. Collect the links to your NAS services and favourite sites, group them into categories and find them with instant search. Everything is stored in one small SQLite file."
+release_note = "1. Initial release."
+important = "The admin panel is at /admin. Default login: admin / admin. Change the password right after the first login."
